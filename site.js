@@ -1,0 +1,86 @@
+      const menuToggle = document.querySelector(".menu-toggle");
+      const primaryNav = document.querySelector(".primary-nav");
+      const navLinks = document.querySelectorAll(".primary-nav a");
+
+      function setMenuOpen(isOpen) {
+        if (!menuToggle || !primaryNav) return;
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+        primaryNav.classList.toggle("is-open", isOpen);
+        document.body.classList.toggle("menu-open", isOpen);
+      }
+
+      if (menuToggle && primaryNav) {
+        menuToggle.addEventListener("click", () => {
+          setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+        });
+
+        navLinks.forEach((link) => {
+          link.addEventListener("click", () => setMenuOpen(false));
+        });
+      }
+
+      const arrival = document.querySelector("#arrival");
+      const departure = document.querySelector("#departure");
+      const today = new Date();
+      const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60_000)
+        .toISOString()
+        .slice(0, 10);
+
+      if (arrival && departure) {
+        arrival.min = localDate;
+        departure.min = localDate;
+
+        arrival.addEventListener("change", () => {
+          departure.min = arrival.value || localDate;
+          if (departure.value && departure.value <= arrival.value) {
+            departure.value = "";
+          }
+        });
+      }
+
+      const bookingForm = document.querySelector("#booking-form");
+      const villaSelect = bookingForm?.querySelector('[name="villa"]');
+      const requestedVilla = new URLSearchParams(window.location.search).get("villa");
+      if (villaSelect && requestedVilla && [...villaSelect.options].some((option) => option.value === requestedVilla)) {
+        villaSelect.value = requestedVilla;
+      }
+
+      bookingForm?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (arrival && departure && (!arrival.value || !departure.value || departure.value <= arrival.value)) {
+          departure.setCustomValidity("Please choose a departure date after your arrival.");
+          departure.reportValidity();
+          departure.addEventListener("input", () => departure.setCustomValidity(""), { once: true });
+          return;
+        }
+
+        const fields = [...new FormData(bookingForm).entries()];
+        const details = fields.map(([name, value]) => `${name}: ${value}`).join("\n");
+        const subject = encodeURIComponent("A stay at Hajison Executive Lodge");
+        const body = encodeURIComponent(
+          `Hello Hajison team,\n\nI'd love to enquire about a stay.\n${details}\n\nPlease let me know about availability and rates.\n\nThank you!`,
+        );
+        window.location.href = `mailto:hello@hajisonlodge.com?subject=${subject}&body=${body}`;
+      });
+
+      const year = document.querySelector("#year");
+      if (year) year.textContent = new Date().getFullYear();
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries, currentObserver) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                currentObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 },
+        );
+
+        document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+      } else {
+        document.querySelectorAll(".reveal").forEach((element) => element.classList.add("is-visible"));
+      }
