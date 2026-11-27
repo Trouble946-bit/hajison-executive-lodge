@@ -170,6 +170,19 @@
           border-color 180ms ease;
       }
 
+      .nav-cta {
+        min-height: 46px;
+        gap: 11px;
+        padding: 5px 7px 5px 18px;
+        border: 1px solid rgb(226 197 138 / 65%);
+        border-radius: 999px;
+        background: var(--forest);
+        box-shadow: 0 7px 24px rgb(12 30 25 / 25%);
+        color: #fffaf0;
+        font-size: 9px;
+        letter-spacing: 0.1em;
+      }
+
       .nav-cta:hover,
       .button:hover {
         border-color: var(--gold);
@@ -177,11 +190,26 @@
         color: white;
       }
 
+      .nav-cta:hover {
+        background: var(--forest-light);
+        color: #fffaf0;
+        transform: translateY(-1px);
+      }
+
       .button svg,
       .nav-cta svg {
         width: 14px;
         height: 14px;
         transition: transform 180ms ease;
+      }
+
+      .nav-cta svg {
+        width: 32px;
+        height: 32px;
+        padding: 9px;
+        border-radius: 50%;
+        background: var(--gold);
+        color: var(--forest);
       }
 
       .button:hover svg,
@@ -1012,6 +1040,7 @@
 
         .primary-nav .nav-cta {
           margin-top: 24px;
+          align-self: flex-start;
         }
 
         .hero {
