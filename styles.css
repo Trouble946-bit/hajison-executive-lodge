@@ -7,6 +7,8 @@
         --sand: #e7dece;
         --muted: #73796e;
         --gold: #c7a86b;
+        --lake-blue: #28728b;
+        --sun-yellow: #f0c75e;
         --rust: #b96849;
         --serif: "Playfair Display", Georgia, serif;
         --sans: "DM Sans", sans-serif;
@@ -64,7 +66,15 @@
       }
 
       .announcement span {
-        color: var(--gold);
+        color: var(--sun-yellow);
+      }
+
+      .announcement em {
+        color: var(--sun-yellow);
+        font-family: var(--serif);
+        font-size: 1.15em;
+        letter-spacing: 0;
+        text-transform: none;
       }
 
       .site-header {
@@ -306,9 +316,13 @@
         line-height: 0.99;
       }
 
-      .hero h1 em,
+      .hero h1 em {
+        color: var(--sun-yellow);
+        font-weight: 400;
+      }
+
       .section-heading em {
-        color: #e2c58a;
+        color: var(--lake-blue);
         font-weight: 400;
       }
 
@@ -435,7 +449,7 @@
       }
 
       .eyebrow.ink {
-        color: var(--rust);
+        color: var(--lake-blue);
       }
 
       .section-heading {
@@ -448,9 +462,8 @@
       }
 
       .story .section-heading em,
-      .text-panel .section-heading em,
-      .location .section-heading em {
-        color: var(--rust);
+      .text-panel .section-heading em {
+        color: var(--lake-blue);
       }
 
       .body-copy {
@@ -595,7 +608,7 @@
       }
 
       .stays .section-heading em {
-        color: var(--gold);
+        color: var(--sun-yellow);
       }
 
       .stays .body-copy {
@@ -811,7 +824,7 @@
       }
 
       .location .section-heading em {
-        color: #f0d7aa;
+        color: var(--sun-yellow);
       }
 
       .location p:not(.eyebrow) {
@@ -1310,7 +1323,7 @@
       }
 
       .subpage-hero h1 em {
-        color: #e2c58a;
+        color: var(--sun-yellow);
         font-weight: 400;
       }
 
@@ -1379,7 +1392,7 @@
 
       .card-kicker {
         margin: 0 0 10px;
-        color: var(--rust);
+        color: var(--lake-blue);
         font-size: 8px;
         font-weight: 700;
         letter-spacing: 0.16em;
