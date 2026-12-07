@@ -1,15 +1,15 @@
       :root {
-        --ink: #263a32;
-        --forest: #183b32;
-        --forest-light: #244d41;
+        --ink: #243849;
+        --forest: #163c5a;
+        --forest-light: #245d82;
         --cream: #f5f2e9;
         --paper: #fcfaf5;
         --sand: #e7dece;
-        --muted: #73796e;
+        --muted: #536675;
         --gold: #c7a86b;
-        --lake-blue: #28728b;
+        --lake-blue: #246f9b;
         --sun-yellow: #f0c75e;
-        --rust: #b96849;
+        --rust: #246f9b;
         --serif: "Playfair Display", Georgia, serif;
         --sans: "DM Sans", sans-serif;
       }
@@ -168,7 +168,7 @@
         padding: 0 21px;
         border: 1px solid transparent;
         background: var(--gold);
-        color: #1d3028;
+        color: #17364f;
         cursor: pointer;
         font-size: 10px;
         font-weight: 700;
@@ -187,7 +187,7 @@
         border: 1px solid rgb(226 197 138 / 65%);
         border-radius: 999px;
         background: var(--forest);
-        box-shadow: 0 7px 24px rgb(12 30 25 / 25%);
+        box-shadow: 0 7px 24px rgb(12 30 45 / 25%);
         color: #fffaf0;
         font-size: 9px;
         letter-spacing: 0.1em;
@@ -245,7 +245,7 @@
         min-height: min(790px, 94svh);
         align-items: center;
         overflow: hidden;
-        background: #394b42;
+        background: #394f64;
         color: white;
       }
 
@@ -253,8 +253,8 @@
         position: absolute;
         inset: 0;
         background:
-          linear-gradient(90deg, rgb(15 34 29 / 74%) 0%, rgb(15 34 29 / 38%) 45%, rgb(15 34 29 / 6%) 100%),
-          linear-gradient(0deg, rgb(14 31 27 / 38%), transparent 42%),
+          linear-gradient(90deg, rgb(15 34 57 / 74%) 0%, rgb(15 34 57 / 38%) 45%, rgb(15 34 57 / 6%) 100%),
+          linear-gradient(0deg, rgb(11 27 44 / 38%), transparent 42%),
           url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2400&q=88")
             center 53% / cover;
         content: "";
@@ -265,7 +265,7 @@
       .hero::after {
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, rgb(10 24 20 / 30%) 0%, transparent 28%, transparent 66%, rgb(10 24 20 / 22%) 100%);
+        background: linear-gradient(180deg, rgb(8 20 34 / 30%) 0%, transparent 28%, transparent 66%, rgb(8 20 34 / 22%) 100%);
         content: "";
         pointer-events: none;
       }
@@ -391,7 +391,7 @@
         align-items: center;
         padding: 19px 22px 19px 30px;
         background: var(--paper);
-        box-shadow: 0 15px 50px rgb(34 45 38 / 12%);
+        box-shadow: 0 15px 50px rgb(34 48 65 / 12%);
       }
 
       .booking-field {
@@ -468,7 +468,7 @@
 
       .body-copy {
         margin: 21px 0 27px;
-        color: #6f766b;
+        color: #536675;
         font-size: 12px;
         line-height: 2;
       }
@@ -508,7 +508,7 @@
         width: 80%;
         height: 420px;
         background:
-          linear-gradient(0deg, rgb(13 35 29 / 15%), transparent 40%),
+          linear-gradient(0deg, rgb(12 32 52 / 15%), transparent 40%),
           url("https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1300&q=85")
             center / cover;
       }
@@ -584,7 +584,7 @@
       }
 
       .moment span {
-        color: #596258;
+        color: #536675;
         font-family: var(--serif);
         font-size: 18px;
       }
@@ -631,7 +631,7 @@
         position: relative;
         min-height: clamp(245px, 28vw, 365px);
         overflow: hidden;
-        background-color: #52665a;
+        background-color: #526f86;
       }
 
       .room-image::before {
@@ -649,7 +649,7 @@
       .room-image::after {
         position: absolute;
         inset: 45% 0 0;
-        background: linear-gradient(0deg, rgb(8 22 17 / 55%), transparent);
+        background: linear-gradient(0deg, rgb(7 20 34 / 55%), transparent);
         content: "";
       }
 
@@ -719,7 +719,7 @@
       .experience-image {
         min-height: 530px;
         background:
-          linear-gradient(0deg, rgb(14 38 31 / 25%), transparent 52%),
+          linear-gradient(0deg, rgb(12 35 58 / 25%), transparent 52%),
           url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1500&q=85")
             center / cover;
       }
@@ -748,7 +748,7 @@
         gap: 13px;
         padding: 13px 0;
         border-bottom: 1px solid #e8e1d5;
-        color: #596258;
+        color: #536675;
         font-size: 11px;
       }
 
@@ -783,7 +783,7 @@
         position: relative;
         overflow: hidden;
         padding: 105px 24px;
-        background: #bd7354;
+        background: var(--lake-blue);
         color: #fffaf0;
         text-align: center;
       }
@@ -838,7 +838,7 @@
       .location .button {
         border-color: #f0d7aa;
         background: #f0d7aa;
-        color: #472e24;
+        color: #17364f;
       }
 
       .location .button:hover {
@@ -848,7 +848,7 @@
 
       .site-footer {
         padding: 64px max(44px, calc((100% - 1240px) / 2)) 24px;
-        background: #152f29;
+        background: #102f49;
         color: #f9f5eb;
       }
 
@@ -1065,8 +1065,8 @@
 
         .hero::before {
           background:
-            linear-gradient(90deg, rgb(15 34 29 / 60%), rgb(15 34 29 / 13%)),
-            linear-gradient(0deg, rgb(14 31 27 / 64%) 0%, rgb(14 31 27 / 10%) 75%),
+            linear-gradient(90deg, rgb(15 34 57 / 60%), rgb(15 34 57 / 13%)),
+            linear-gradient(0deg, rgb(11 27 44 / 64%) 0%, rgb(11 27 44 / 10%) 75%),
             url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85")
               48% center / cover;
         }
@@ -1291,7 +1291,7 @@
         align-items: end;
         overflow: hidden;
         padding: 120px 44px 77px;
-        background: #394b42;
+        background: #394f64;
         color: white;
       }
 
@@ -1299,8 +1299,8 @@
         position: absolute;
         inset: 0;
         background:
-          linear-gradient(90deg, rgb(15 34 29 / 74%) 0%, rgb(15 34 29 / 38%) 54%, rgb(15 34 29 / 8%) 100%),
-          linear-gradient(0deg, rgb(14 31 27 / 42%), transparent 58%),
+          linear-gradient(90deg, rgb(15 34 57 / 74%) 0%, rgb(15 34 57 / 38%) 54%, rgb(15 34 57 / 8%) 100%),
+          linear-gradient(0deg, rgb(11 27 44 / 42%), transparent 58%),
           var(--page-image) center / cover;
         content: "";
       }
@@ -1412,7 +1412,7 @@
       .stay-copy p,
       .activity-copy p {
         margin: 0;
-        color: #6f766b;
+        color: #536675;
         font-size: 11px;
         line-height: 1.9;
       }
@@ -1424,7 +1424,7 @@
         margin: 18px 0 0;
         padding-top: 14px;
         border-top: 1px solid #e8e1d5;
-        color: #73796e;
+        color: #536675;
         font-size: 9px;
       }
 
@@ -1457,7 +1457,7 @@
       }
 
       .amenity span {
-        color: #73796e;
+        color: #536675;
         font-size: 9px;
         line-height: 1.6;
       }
@@ -1560,8 +1560,8 @@
         overflow: hidden;
         place-items: center;
         background:
-          radial-gradient(ellipse at 68% 35%, rgb(46 101 105 / 28%), transparent 33%),
-          linear-gradient(135deg, #d9e3d6 0%, #cbd8cc 48%, #b4c9c4 100%);
+          radial-gradient(ellipse at 68% 35%, rgb(36 111 155 / 28%), transparent 33%),
+          linear-gradient(135deg, #d9e6ee 0%, #cbdce8 48%, #b3ccdc 100%);
       }
 
       .location-map::before,
@@ -1582,7 +1582,7 @@
         position: absolute;
         top: 24px;
         left: 25px;
-        color: rgb(24 59 50 / 55%);
+        color: var(--forest);
         font-size: 8px;
         font-weight: 700;
         letter-spacing: 0.17em;
@@ -1599,7 +1599,7 @@
         border: 1px solid white;
         border-radius: 50%;
         background: var(--rust);
-        box-shadow: 0 7px 25px rgb(24 59 50 / 23%);
+        box-shadow: 0 7px 25px rgb(22 60 90 / 23%);
         color: white;
         font-size: 18px;
       }
@@ -1649,7 +1649,7 @@
 
       .route-card p {
         margin: 0;
-        color: #6f766b;
+        color: #536675;
         font-size: 10px;
         line-height: 1.8;
       }
@@ -1679,7 +1679,7 @@
         padding: 17px 18px;
         border-left: 2px solid var(--gold);
         background: #e9e3d6;
-        color: #687166;
+        color: #536675;
         font-size: 10px;
         line-height: 1.8;
       }
@@ -1690,7 +1690,7 @@
         gap: 18px;
         padding: 32px;
         background: var(--paper);
-        box-shadow: 0 14px 45px rgb(34 45 38 / 8%);
+        box-shadow: 0 14px 45px rgb(34 48 65 / 8%);
       }
 
       .form-field {
@@ -1736,7 +1736,7 @@
       .form-note {
         grid-column: 1 / -1;
         margin: -4px 0 0;
-        color: #73796e;
+        color: #536675;
         font-size: 9px;
         line-height: 1.7;
       }
