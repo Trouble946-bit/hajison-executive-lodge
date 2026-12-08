@@ -1733,6 +1733,26 @@
         justify-self: start;
       }
 
+      .contact-panel {
+        display: grid;
+        grid-template-columns: 0.75fr 1.25fr;
+        align-items: start;
+        gap: clamp(45px, 8vw, 110px);
+      }
+
+      .contact-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        padding: 32px;
+        background: var(--paper);
+        box-shadow: 0 14px 45px rgb(34 48 65 / 8%);
+      }
+
+      .contact-form .button {
+        justify-self: start;
+      }
+
       .form-note {
         grid-column: 1 / -1;
         margin: -4px 0 0;
@@ -1776,7 +1796,16 @@
           gap: 35px;
         }
 
+        .contact-panel {
+          grid-template-columns: 0.85fr 1.15fr;
+          gap: 35px;
+        }
+
         .planner-form {
+          padding: 25px;
+        }
+
+        .contact-form {
           padding: 25px;
         }
       }
@@ -1802,7 +1831,8 @@
         }
 
         .page-intro,
-        .plan-layout {
+        .plan-layout,
+        .contact-panel {
           grid-template-columns: 1fr;
           gap: 12px;
         }
@@ -1885,12 +1915,22 @@
           padding: 22px 18px;
         }
 
+        .contact-form {
+          grid-template-columns: 1fr;
+          gap: 15px;
+          padding: 22px 18px;
+        }
+
         .form-field.full,
         .form-note {
           grid-column: auto;
         }
 
         .planner-form .button {
+          width: 100%;
+        }
+
+        .contact-form .button {
           width: 100%;
         }
       }
