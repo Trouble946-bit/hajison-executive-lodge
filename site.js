@@ -1,6 +1,19 @@
       const menuToggle = document.querySelector(".menu-toggle");
       const primaryNav = document.querySelector(".primary-nav");
       const navLinks = document.querySelectorAll(".primary-nav a");
+      const heroVideo = document.querySelector(".hero-video");
+      const connection = navigator.connection;
+      const isDataConstrained =
+        connection?.saveData || ["slow-2g", "2g"].includes(connection?.effectiveType);
+
+      if (heroVideo && !isDataConstrained && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        heroVideo.play().catch((error) => {
+          heroVideo.pause();
+          if (error?.name !== "AbortError" && error?.name !== "NotAllowedError") {
+            console.error("The homepage background video could not play:", error);
+          }
+        });
+      }
 
       function setMenuOpen(isOpen) {
         if (!menuToggle || !primaryNav) return;
@@ -40,10 +53,14 @@
       }
 
       const bookingForm = document.querySelector("#booking-form");
-      const villaSelect = bookingForm?.querySelector('[name="villa"]');
-      const requestedVilla = new URLSearchParams(window.location.search).get("villa");
-      if (villaSelect && requestedVilla && [...villaSelect.options].some((option) => option.value === requestedVilla)) {
-        villaSelect.value = requestedVilla;
+      const accommodationSelect = bookingForm?.querySelector('[name="accommodation"]');
+      const requestedAccommodation = new URLSearchParams(window.location.search).get("accommodation");
+      if (
+        accommodationSelect &&
+        requestedAccommodation &&
+        [...accommodationSelect.options].some((option) => option.value === requestedAccommodation)
+      ) {
+        accommodationSelect.value = requestedAccommodation;
       }
 
       bookingForm?.addEventListener("submit", (event) => {
@@ -57,7 +74,7 @@
 
         const fields = [...new FormData(bookingForm).entries()];
         const details = fields.map(([name, value]) => `${name}: ${value}`).join("\n");
-        const subject = encodeURIComponent("A stay at Hajison Executive Lodge");
+        const subject = encodeURIComponent("A stay at Hajison's Nyanja Breeze Lodge");
         const body = encodeURIComponent(
           `Hello Hajison team,\n\nI'd love to enquire about a stay.\n${details}\n\nPlease let me know about availability and rates.\n\nThank you!`,
         );

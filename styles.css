@@ -245,18 +245,26 @@
         min-height: min(790px, 94svh);
         align-items: center;
         overflow: hidden;
-        background: #394f64;
+        background: #394f64 url("assets/hero-nyanja-breeze-poster.jpg") center 53% / cover;
         color: white;
+      }
+
+      .hero-video {
+        position: absolute;
+        z-index: 0;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
 
       .hero::before {
         position: absolute;
+        z-index: 1;
         inset: 0;
         background:
           linear-gradient(90deg, rgb(15 34 57 / 74%) 0%, rgb(15 34 57 / 38%) 45%, rgb(15 34 57 / 6%) 100%),
-          linear-gradient(0deg, rgb(11 27 44 / 38%), transparent 42%),
-          url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2400&q=88")
-            center 53% / cover;
+          linear-gradient(0deg, rgb(11 27 44 / 38%), transparent 42%);
         content: "";
         transform: scale(1.015);
         animation: hero-arrive 1.4s ease-out both;
@@ -264,6 +272,7 @@
 
       .hero::after {
         position: absolute;
+        z-index: 1;
         inset: 0;
         background: linear-gradient(180deg, rgb(8 20 34 / 30%) 0%, transparent 28%, transparent 66%, rgb(8 20 34 / 22%) 100%);
         content: "";
@@ -509,8 +518,7 @@
         height: 420px;
         background:
           linear-gradient(0deg, rgb(12 32 52 / 15%), transparent 40%),
-          url("https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1300&q=85")
-            center / cover;
+          url("assets/garden-pool.jpg") center / cover;
       }
 
       .story-inset {
@@ -521,8 +529,7 @@
         width: 47%;
         height: 204px;
         border: 9px solid var(--cream);
-        background: url("https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=85")
-          center / cover;
+        background: url("assets/palm-pool.jpg") center / cover;
       }
 
       .story-stamp {
@@ -544,8 +551,9 @@
       .story-stamp strong {
         color: var(--gold);
         font-family: var(--serif);
-        font-size: 25px;
+        font-size: 15px;
         font-weight: 400;
+        letter-spacing: 0.06em;
       }
 
       .story-stamp span {
@@ -619,7 +627,9 @@
 
       .room-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 930px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin: 0 auto;
         gap: 18px;
       }
 
@@ -720,8 +730,7 @@
         min-height: 530px;
         background:
           linear-gradient(0deg, rgb(12 35 58 / 25%), transparent 52%),
-          url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1500&q=85")
-            center / cover;
+          url("assets/pool-sunset.jpg") center / cover;
       }
 
       .text-panel {
@@ -909,6 +918,11 @@
         color: rgb(249 245 235 / 72%);
       }
 
+      .footer-bottom .powered-by strong {
+        color: var(--sun-yellow);
+        font-weight: 600;
+      }
+
       .reveal {
         opacity: 0;
         transform: translateY(18px);
@@ -1061,14 +1075,13 @@
           min-height: 87svh;
           align-items: end;
           padding-bottom: 92px;
+          background-position: 48% center;
         }
 
         .hero::before {
           background:
             linear-gradient(90deg, rgb(15 34 57 / 60%), rgb(15 34 57 / 13%)),
-            linear-gradient(0deg, rgb(11 27 44 / 64%) 0%, rgb(11 27 44 / 10%) 75%),
-            url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85")
-              48% center / cover;
+            linear-gradient(0deg, rgb(11 27 44 / 64%) 0%, rgb(11 27 44 / 10%) 75%);
         }
 
         .hero-inner {
@@ -1359,7 +1372,6 @@
       }
 
       .villa-grid,
-      .stay-grid,
       .activity-grid,
       .route-grid {
         display: grid;
@@ -1367,8 +1379,13 @@
         gap: 20px;
       }
 
+      .villa-grid {
+        max-width: 930px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin: 0 auto;
+      }
+
       .villa-card,
-      .stay-card,
       .activity-card {
         background: var(--paper);
       }
@@ -1378,14 +1395,12 @@
       }
 
       .villa-photo,
-      .stay-photo,
       .activity-photo {
         min-height: 275px;
         background: var(--card-image) center / cover;
       }
 
       .villa-copy,
-      .stay-copy,
       .activity-copy {
         padding: 24px 23px 26px;
       }
@@ -1400,7 +1415,6 @@
       }
 
       .villa-copy h3,
-      .stay-copy h3,
       .activity-copy h3 {
         margin: 0 0 9px;
         font-family: var(--serif);
@@ -1409,7 +1423,6 @@
       }
 
       .villa-copy p,
-      .stay-copy p,
       .activity-copy p {
         margin: 0;
         color: #536675;
@@ -1560,8 +1573,8 @@
         overflow: hidden;
         place-items: center;
         background:
-          radial-gradient(ellipse at 68% 35%, rgb(36 111 155 / 28%), transparent 33%),
-          linear-gradient(135deg, #d9e6ee 0%, #cbdce8 48%, #b3ccdc 100%);
+          radial-gradient(ellipse at 68% 35%, rgb(111 143 88 / 24%), transparent 33%),
+          linear-gradient(135deg, #e1e7d4 0%, #d4dfca 48%, #c3d0b6 100%);
       }
 
       .location-map::before,
@@ -1771,18 +1784,15 @@
           width: calc(100% - 60px);
         }
 
-        .villa-grid,
-        .stay-grid {
+        .villa-grid {
           gap: 14px;
         }
 
-        .villa-photo,
-        .stay-photo {
+        .villa-photo {
           min-height: 220px;
         }
 
         .villa-copy,
-        .stay-copy,
         .activity-copy {
           padding: 20px 17px 22px;
         }
@@ -1842,7 +1852,6 @@
         }
 
         .villa-grid,
-        .stay-grid,
         .activity-grid,
         .route-grid {
           grid-template-columns: 1fr;
@@ -1850,7 +1859,6 @@
         }
 
         .villa-photo,
-        .stay-photo,
         .activity-photo {
           min-height: 260px;
         }

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const excludedDirectories = new Set([".git", ".vscode", "node_modules", "dist", "build", "coverage"]);
-const publishableExtensions = new Set([".html", ".htm", ".css", ".js", ".mjs", ".ts", ".tsx", ".json", ".md", ".svg"]);
+const publishableExtensions = new Set([".html", ".htm", ".css", ".js", ".mjs", ".ts", ".tsx", ".json", ".md", ".svg", ".jpg", ".mp4"]);
 const secretPatterns = [
   /-----BEGIN(?: [A-Z0-9]+)* PRIVATE KEY-----/,
   /\bAKIA[0-9A-Z]{16}\b/,
@@ -17,6 +17,7 @@ const coauthor = "Co-authored-by: Copilot <223556219+Copilot@users.noreply.githu
 const debounceMs = 5_000;
 const pollMs = 2_000;
 const retryMs = 15_000;
+const dryRun = process.env.AUTO_PUBLISH_DRY_RUN === "1";
 
 let lastFingerprint = "";
 let stableSince = Date.now();
@@ -88,8 +89,10 @@ function checkForSecrets(files) {
 }
 
 function hasPendingPush(now) {
+  if (dryRun) return false;
   const ahead = Number(git(["rev-list", "--count", "@{upstream}..HEAD"]));
-  if (!ahead || now < nextPushAttempt) return false;
+  if (!ahead) return false;
+  if (now < nextPushAttempt) return true;
 
   try {
     git(["push", "origin", "main"]);
@@ -119,6 +122,11 @@ function publishChanges(changes) {
 
   const files = [...new Set(changes.map(({ file }) => file))];
   checkForSecrets(files);
+  if (dryRun) {
+    console.log(`[auto-publish] Dry run: would commit and push ${files.length} saved file(s).`);
+    return;
+  }
+
   git(["add", "--", ...files]);
 
   if (!git(["diff", "--cached", "--name-only", "-z"])) return;
@@ -157,7 +165,7 @@ function tick() {
     stableSince = Date.now();
   } catch (error) {
     reportError(error);
-    lastFingerprint = fingerprint(getChangedFiles());
+    lastFingerprint = "";
     stableSince = Date.now();
   } finally {
     busy = false;
