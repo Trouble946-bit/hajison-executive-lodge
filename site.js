@@ -74,11 +74,11 @@
 
         const fields = [...new FormData(bookingForm).entries()];
         const details = fields.map(([name, value]) => `${name}: ${value}`).join("\n");
-        const subject = encodeURIComponent("A stay at Hajison's Nyanja Breeze Lodge");
+        const subject = encodeURIComponent("A stay at Ajison's Nyanja Breeze Lodge");
         const body = encodeURIComponent(
-          `Hello Hajison team,\n\nI'd love to enquire about a stay.\n${details}\n\nPlease let me know about availability and rates.\n\nThank you!`,
+          `Hello Ajison team,\n\nI'd love to enquire about a stay.\n${details}\n\nPlease let me know about availability and rates.\n\nThank you!`,
         );
-        window.location.href = `mailto:hello@hajisonlodge.com?subject=${subject}&body=${body}`;
+        window.location.href = `mailto:hello@ajisonlodge.com?subject=${subject}&body=${body}`;
       });
 
       const contactForm = document.querySelector("#contact-form");
@@ -87,9 +87,9 @@
         const fields = new FormData(contactForm);
         const subject = encodeURIComponent(`Website contact: ${fields.get("subject")}`);
         const body = encodeURIComponent(
-          `Hello Hajison management,\n\n${fields.get("message")}\n\nName: ${fields.get("name")}\nEmail: ${fields.get("email")}\nPhone: ${fields.get("phone") || "Not provided"}`,
+          `Hello Ajison management,\n\n${fields.get("message")}\n\nName: ${fields.get("name")}\nEmail: ${fields.get("email")}\nPhone: ${fields.get("phone") || "Not provided"}`,
         );
-        window.location.href = `mailto:hello@hajisonlodge.com?subject=${subject}&body=${body}`;
+        window.location.href = `mailto:hello@ajisonlodge.com?subject=${subject}&body=${body}`;
       });
 
       const year = document.querySelector("#year");

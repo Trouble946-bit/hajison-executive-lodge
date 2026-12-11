@@ -1572,23 +1572,14 @@
         min-height: 390px;
         overflow: hidden;
         place-items: center;
-        background:
-          radial-gradient(ellipse at 68% 35%, rgb(111 143 88 / 24%), transparent 33%),
-          linear-gradient(135deg, #e1e7d4 0%, #d4dfca 48%, #c3d0b6 100%);
+        background: #d4dfca;
       }
 
-      .location-map::before,
-      .location-map::after {
-        position: absolute;
-        width: 130%;
-        height: 1px;
-        background: rgb(255 255 255 / 70%);
-        content: "";
-        transform: rotate(-24deg);
-      }
-
-      .location-map::after {
-        transform: rotate(38deg);
+      .location-map iframe {
+        width: 100%;
+        height: 100%;
+        min-height: 390px;
+        border: 0;
       }
 
       .map-watermark {
@@ -1620,7 +1611,8 @@
       .map-label {
         position: absolute;
         z-index: 1;
-        margin-top: 83px;
+        bottom: 18px;
+        left: 18px;
         padding: 8px 11px;
         background: var(--paper);
         color: var(--ink);
